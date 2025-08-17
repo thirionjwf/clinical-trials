@@ -45,7 +45,6 @@ class Patient(Base):
     
     __table_args__ = (
         CheckConstraint("sex IN ('M', 'F', 'U')", name="chk_sex_valid"),
-        CheckConstraint("date_of_birth <= date('now')", name="chk_dob_past"),
     )
 
 class Consent(Base):

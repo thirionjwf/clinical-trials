@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from datetime import datetime, date
 from typing import Optional, List
 from enum import Enum
@@ -21,6 +21,13 @@ class PatientBase(BaseModel):
     postal_code: Optional[str] = None
     phone: Optional[str] = None
     email: Optional[str] = None
+    
+    @field_validator('date_of_birth')
+    @classmethod
+    def validate_date_of_birth(cls, v: date) -> date:
+        if v > date.today():
+            raise ValueError('Date of birth cannot be in the future')
+        return v
 
 class PatientCreate(PatientBase):
     pass
